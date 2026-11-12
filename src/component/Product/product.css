@@ -1,0 +1,65 @@
+.bread-crumb {
+  display: flex;
+  height: 30px;
+  border: solid 1px;
+  width: aut;
+  align-items: center;
+  padding-left: 20px;
+  margin: 20px;
+}
+.ppd {
+  display: flex;
+  justify-content: space-between;
+  flex-shrink: 1;
+  box-sizing: border-box;
+  height: auto;
+  width: auto;
+  border: solid 1px;
+  margin: 15px;
+}
+.leftCol {
+  display: flex;
+  justify-content: space-between;
+  height: 510px;
+  width: 530px;
+}
+.small-img {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  width: 80px;
+
+  gap: 10px;
+}
+.simg-card {
+  height: 80px;
+  width: 100%;
+  border: solid 1px;
+  border-radius: 10px;
+}
+.big-img {
+  object-fit: contain;
+  height: 430px;
+  width: 440px;
+  border: solid 1px;
+}
+.big-img img {
+  object-fit: contain;
+}
+
+.centerCol {
+  display: flex;
+  flex-direction: column;
+  height: 530px;
+  min-width: 350px;
+  max-width: 600px;
+  border: solid 1px;
+}
+
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  height: 530px;
+  width: 250px;
+  border: solid 1px;
+}

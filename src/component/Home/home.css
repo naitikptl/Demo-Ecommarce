@@ -1,0 +1,175 @@
+.main-container {
+  width: 100%;
+  min-height: 100dvh;
+  height: auto;
+  box-sizing: border-box;
+  gap: 10px;
+}
+
+.banner-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 350.7px;
+  margin: 15px 15px 0px 15px;
+  gap: 5px;
+}
+.ad-box {
+  height: 250.5px;
+  border: solid 1px;
+  box-sizing: border-box;
+}
+
+.detail-box {
+  display: flex;
+  height: 100.2px;
+  grid-column: 1 / 3;
+  box-sizing: border-box;
+}
+.mini-box {
+  display: flex;
+  align-items: center;
+  width: 25%;
+}
+
+h4 {
+  font-weight: 400;
+}
+.category-box {
+  margin: 0 25px;
+  height: 280px;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  margin: 5px;
+  margin-bottom: 10px;
+}
+
+.heading .btn {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  color: blue;
+  margin-left: auto;
+  background-color: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+.heading .btn:hover {
+  text-decoration: underline;
+}
+.cetegory-area {
+  display: flex;
+  box-sizing: border-box;
+  height: 208.75px;
+  gap: 15px;
+}
+.cetegory-area .card {
+  height: auto;
+  width: auto;
+  border-radius: 10px;
+}
+
+.cetegory-area img {
+  display: block;
+  object-fit: cover;
+  border-radius: 10px 10px 0px 0px;
+  min-width: 150px;
+  max-width: 100%;
+  height: 167px;
+}
+
+.cetegory-area button {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  height: 40px;
+  border-radius: 0 0 10px 10px;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.cetegory-area button:hover {
+  transform: scale(1.1);
+  border-radius: 10px;
+}
+.deal-section {
+  height: 450px;
+  margin: 0 25px;
+}
+.deal-heading {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.deal-heading h4 {
+  color: gray;
+}
+.deal-heading .btn {
+  display: inline-flex;
+  margin-left: auto;
+  align-items: center;
+  background-color: white;
+  border: none;
+  cursor: pointer;
+  color: blue;
+  font-size: 18px;
+}
+.img-icon {
+  object-fit: contain;
+  height: 83.5px;
+  margin: 0px 25px 0px 30px;
+}
+.card-container {
+  display: flex;
+  justify-content: center;
+  height: 350px;
+  gap: 25px;
+}
+.deal-card {
+  display: flex;
+  flex-direction: column;
+  height: 310px;
+  min-width: 320px;
+  max-width: 400px;
+  gap: 10px;
+}
+
+.deal-card .card-img {
+  height: 180px;
+  min-width: 320px;
+  max-width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.price-tag {
+  display: flex;
+  justify-items: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.original-price h3 {
+  text-decoration: line-through;
+  color: rgb(173, 173, 173);
+  font-weight: 300;
+}
+
+.discount h3 {
+  color: rgb(95, 213, 95);
+}
+
+.buy-btn {
+  border: none;
+  background-color: black;
+  color: white;
+  height: 35px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.buy-btn:hover {
+  transform: scale(1.1);
+}

@@ -1,0 +1,108 @@
+.navbar {
+  display: flex;
+
+  padding: 10px 2%;
+  position: relative;
+  align-items: center;
+  background-color: aquamarine;
+}
+
+.logo-icon {
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-btn {
+  border: none;
+  background-color: transparent;
+}
+.site-logo {
+  height: 40px;
+}
+.buttons {
+  display: flex;
+  margin-left: auto;
+  gap: 20px;
+}
+.btn-login,
+.btn-logout,
+.like-btn,
+.cart-btn,
+.notification-btn {
+  display: flex;
+  align-items: center;
+  padding: 5px 5px;
+  margin-left: auto;
+  right: 2%;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+.logo {
+  text-size-adjust: bold;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  margin-left: 20%;
+  width: 40%;
+  height: 34px;
+  background-color: white;
+  border: solid 1px black;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.search-logo {
+  margin-left: auto;
+  background: transparent;
+  height: 20px;
+  width: 20px;
+  padding-right: 6px;
+}
+.input-box {
+  border: none;
+  outline: none;
+  padding: 4px;
+}
+.input-box:empty::before {
+  content: "Search for product,Brands and more...";
+  color: black;
+}
+
+.img {
+  height: 20px;
+  width: 20px;
+  border: solid 1px;
+
+  object-fit: contain;
+}
+
+.img-profile,
+.logo {
+  height: 30px;
+  width: 30px;
+}
+
+.cetegory-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #d9e8f5;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: 45px;
+  gap: 10px;
+}
+.cetegory-list button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-weight: 400;
+  transition: transform 0.3s ease;
+}
+.cetegory-list button:hover {
+  transform: scale(1.1);
+}

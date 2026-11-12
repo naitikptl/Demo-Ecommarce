@@ -1,0 +1,18 @@
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 400px;
+  width: auto;
+}
+
+.input {
+  width: 100%;
+}
