@@ -17,6 +17,7 @@
 
 .main-contain {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   flex-direction: row;
   border-bottom: solid 1px;

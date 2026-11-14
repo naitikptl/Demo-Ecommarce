@@ -4,7 +4,7 @@
   padding: 10px 2%;
   position: relative;
   align-items: center;
-  background-color: aquamarine;
+  background-color: var(--bg-primary);
 }
 
 .logo-icon {

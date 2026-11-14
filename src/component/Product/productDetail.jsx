@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import "./product.css";
 import { useProducts } from "../contextAPI/contextAPI";
 
-import { Star, Warehouse, TimerReset } from "lucide-react";
+import { Star, Warehouse, TimerReset, Heart } from "lucide-react";
 
 function productPage() {
   const { products } = useProducts();
@@ -11,6 +11,7 @@ function productPage() {
 
   const [productDetail, setProductDetail] = useState(null);
   const [productColor, setProductColr] = useState("");
+
   useEffect(() => {
     const selectedProduct = products.find((item) => item.id === Number(id));
     setProductDetail(selectedProduct);
@@ -36,7 +37,7 @@ function productPage() {
               <img src={productDetail.image} />
             </div>
           </div>
-          <div className="centerCol">
+          <div className="rightCol">
             <div className="product-name">
               <h2>{productDetail.name}</h2>
             </div>
@@ -49,10 +50,10 @@ function productPage() {
             </div>
             <div className="product-price">
               <div className="discount-price">
-                <h2> ₹{productDetail.discountedPrice} </h2>
+                <h2> ₹{productDetail.discountedPrice}/- </h2>
               </div>
               <div className="original-price">
-                <h3>₹{productDetail.originalPrice}</h3>
+                <h3>₹{productDetail.originalPrice}/-</h3>
               </div>
               <div className="discount">
                 <h3>{productDetail.discountPercentage}% off</h3>
@@ -91,8 +92,17 @@ function productPage() {
                 <button>+</button>
               </p>
             </div>
+            <div className="contant">
+              <button className="buy-btn">Buy Now</button>
+              <button className="buy-btn">Add to Cart</button>
+              <span>
+                <button className="wishlist-btn">
+                  <Heart className=" heart" size={26} />
+                </button>
+                Add to Wishlist
+              </span>
+            </div>
           </div>
-          <div className="rightCol"></div>
         </div>
         <div className="detail-box">
           <div className="mini-box">
