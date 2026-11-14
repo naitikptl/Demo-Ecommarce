@@ -74,27 +74,6 @@ function Home() {
             </button>
           </div>
           <div className="card-container">
-            {/* <div className="deal-card">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg1AseEj10X2T9adUF8o4eCb59AHru0HAAW_lGOE_2iw&s=10"
-                alt="image"
-                className="card-img"
-              />
-
-              <h3>Nike Running shoes</h3>
-              <div className="price-tag">
-                <div className="discount-price">
-                  <h2> ₹4000 </h2>
-                </div>
-                <div className="original-price">
-                  <h3>₹8000</h3>
-                </div>
-                <div className="discount">
-                  <h3>50% off</h3>
-                </div>
-              </div>
-              <button className="buy-btn">Add to cart</button>
-            </div> */}
             {products.slice(0, 4).map((item) => (
               <div className="deal-card" key={item.id}>
                 <img src={item.image} alt="image" className="card-img" />
@@ -113,68 +92,6 @@ function Home() {
                 <button className="buy-btn">Add to cart</button>
               </div>
             ))}
-            {/* <div className="deal-card">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtmidGlNM2BWnTrRzws8DTmrcZevbJThuma_UWgsy6VQ&s=10"
-                alt="image"
-                className="card-img"
-              />
-
-              <h3>Samsung Tv neo QLED</h3>
-              <div className="price-tag">
-                <div className="discount-price">
-                  <h2> ₹4000 </h2>
-                </div>
-                <div className="original-price">
-                  <h3>₹8000</h3>
-                </div>
-                <div className="discount">
-                  <h3>50% off</h3>
-                </div>
-              </div>
-              <button className="buy-btn">Add to cart</button>
-            </div>
-            <div className="deal-card">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEbSkWyPuMmNZYCgehXcL_SLD0yq3WBu8-4zD9tBcb6A&s=10"
-                alt="image"
-                className="card-img"
-              />
-              <h3>Iphone 18 Pro max</h3>
-              <div className="price-tag">
-                <div className="discount-price">
-                  <h2> ₹1,58,000 </h2>
-                </div>
-                <div className="original-price">
-                  <h3>₹1,60,000</h3>
-                </div>
-                <div className="discount">
-                  <h3>6% off</h3>
-                </div>
-              </div>
-              <button className="buy-btn">Add to cart</button>
-            </div>
-            <div className="deal-card">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrQ6tNO5p8kcVn39Ud_cwGJet1c2M5bemRwy9AKWw0Pg&s=10"
-                alt="image"
-                className="card-img"
-              />
-
-              <h3>PS blutooth earbuds</h3>
-              <div className="price-tag">
-                <div className="discount-price">
-                  <h2> ₹4000 </h2>
-                </div>
-                <div className="original-price">
-                  <h3>₹8000</h3>
-                </div>
-                <div className="discount">
-                  <h3>50% off</h3>
-                </div>
-              </div>
-              <button className="buy-btn">Add to cart</button>
-            </div> */}
           </div>
         </div>
       </div>

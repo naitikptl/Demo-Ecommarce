@@ -21,7 +21,7 @@
   display: flex;
   justify-content: space-between;
   height: 510px;
-  width: 530px;
+  width: 550px;
 }
 .small-img {
   display: flex;
@@ -39,12 +39,6 @@
 }
 .big-img {
   object-fit: contain;
-  height: 430px;
-  width: 440px;
-  border: solid 1px;
-}
-.big-img img {
-  object-fit: contain;
 }
 
 .centerCol {
@@ -54,6 +48,8 @@
   min-width: 350px;
   max-width: 600px;
   border: solid 1px;
+  padding-left: 5px;
+  gap: 10px;
 }
 
 .rightCol {
@@ -62,4 +58,25 @@
   height: 530px;
   width: 250px;
   border: solid 1px;
+}
+.product-price {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  width: 35%;
+}
+p {
+  grid-column: 1/ 4;
+  margin: 0%;
+}
+.color-option {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+.colour-box {
+  height: 40px;
+  width: 40px;
+  border: solid 1px;
+  border-radius: 10px;
 }

@@ -18,6 +18,31 @@ export const products = [
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2mwkWoSZjbX6AyXF8jowupx4uz3KfdvsJONYNeLsX7w&s=10",
     isFeatured: true,
+    colors: [
+      {
+        name: "Red",
+
+        code: "#FF0000",
+      },
+
+      {
+        name: "Green",
+
+        code: "#008000",
+      },
+
+      {
+        name: "Blue",
+
+        code: "#0000FF",
+      },
+
+      {
+        name: "Black",
+
+        code: "#000000",
+      },
+    ],
   },
   {
     id: 2,

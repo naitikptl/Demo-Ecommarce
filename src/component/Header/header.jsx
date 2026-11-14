@@ -6,16 +6,15 @@ import like from "/like-logo.svg";
 import cart from "/cart-icon.svg";
 import notification from "/notification-logo.svg";
 import search from "/search-logo.svg";
+// add lucide icon
+
+import { ShoppingCart, BellCheckIcon, BellDot } from "lucide-react";
 import CetegoryPage from "../CetegoryPage/cetegoryPage";
 
 function Header() {
   const navigate = useNavigate();
   const location = useLocation();
-  const ShowCetegory = [
-    "/",
-    "/home",
-    "/cetegory"
-  ].includes(location.pathname);
+  const ShowCetegory = ["/", "/home", "/cetegory"].includes(location.pathname);
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
@@ -56,10 +55,12 @@ function Header() {
             </button>
 
             <button className="cart-btn">
-              <img src={cart} alt="cart-icon" className="logo" />
+              {/* <img src={cart} alt="cart-icon" className="logo" /> */}
+              <ShoppingCart strokeWidth={1.75} />
             </button>
             <button className="notification-btn">
-              <img src={notification} alt="cart-icon" className="logo" />
+              {/* <img src={notification} alt="cart-icon" className="logo" /> */}
+              <BellDot strokeWidth={1.75} />
             </button>
 
             {isLoggedIn ? (
