@@ -39,10 +39,10 @@ function productPage() {
           </div>
           <div className="rightCol">
             <div className="product-name">
-              <h2>{productDetail.name}</h2>
+              <h1>{productDetail.name}</h1>
             </div>
             <div className="discp">
-              <h3>{productDetail.description}</h3>
+              <h2>{productDetail.description}</h2>
             </div>
             <div className="rating">
               <Star />
