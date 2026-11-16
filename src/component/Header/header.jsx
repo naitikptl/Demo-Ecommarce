@@ -1,12 +1,11 @@
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import "../Header/header.css";
-import profile from "/profile-icon.png";
 
 import search from "/search-logo.svg";
 // add lucide icon
 
-import { ShoppingCart, BellDot, UserRound, Heart } from "lucide-react";
+import { ShoppingCart, BellDot, UserRound, Heart, Search } from "lucide-react";
 import CetegoryPage from "../CetegoryPage/cetegoryPage";
 
 function Header() {
@@ -45,7 +44,7 @@ function Header() {
           </div>
           <div className="search-box">
             <div className="input-box" contentEditable="true"></div>
-            <img src={search} alt="searc-icon" className="search-logo" />
+            <Search size={16} strokeWidth={1.75} />
           </div>
           <div className="buttons">
             <button className="h-btn">

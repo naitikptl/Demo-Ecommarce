@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import "./product.css";
 import { useProducts } from "../contextAPI/contextAPI";
 
-import { Star, Warehouse, TimerReset, Heart } from "lucide-react";
+import { Star, Warehouse, TimerReset, Heart, ChevronRight } from "lucide-react";
 
 function productPage() {
   const { products } = useProducts();
@@ -23,15 +23,25 @@ function productPage() {
   return (
     <>
       <div className="main-container">
-        <div className="bread-crumb">electronics - Home audio - speakers </div>
+        <div className="bread-crumb">
+          <Link to="/">Home</Link>{" "}
+          <span>
+            <ChevronRight size={13} strokeWidth={1.75} />
+          </span>
+          <Link to="/cetegory">{productDetail.category}</Link>
+          <span>
+            <ChevronRight size={13} strokeWidth={1.75} />
+          </span>
+          <span>{productDetail.name}</span>
+        </div>
         <div className="ppd">
           <div className="leftCol">
             <div className="small-img">
-              <div className="simg-card"></div>
-              <div className="simg-card"></div>
-              <div className="simg-card"></div>
-              <div className="simg-card"></div>
-              <div className="simg-card">see All</div>
+              {productDetail.image.slice(0, 4).map((img, index) => (
+                <div className="simg-card" key={index}>
+                  <img src={img} alt={productDetail.name} />
+                </div>
+              ))}
             </div>
             <div className="big-img">
               <img src={productDetail.image} />
@@ -58,39 +68,32 @@ function productPage() {
               <div className="discount">
                 <h3>{productDetail.discountPercentage}% off</h3>
               </div>
-              <p>inclusive of all taxes</p>
+
+              <h3>inclusive of all taxes</h3>
             </div>
             <div className="stock">
-              <p>
-                <Warehouse color="green" />
-                in stock ({productDetail.stock})
-              </p>
+              <Warehouse color="green" />
+              <p>in stock ({productDetail.stock})</p>
             </div>
             <div className="colour-container">
-              <div>
-                <div className="colour-tag">
-                  <h3>Colour:Black</h3>
-                </div>
-                <div className="color-option">
-                  {productDetail?.colors?.map((color, index) => (
-                    <>
-                      <div
-                        key={index}
-                        title={color.name}
-                        className="colour-box"
-                        style={{ backgroundColor: color.code }}
-                      ></div>
-                    </>
-                  ))}
-                </div>
+              <div className="colour-tag">
+                <h3>Colour: Black</h3>
+              </div>
+              <div className="color-option">
+                {productDetail?.colors?.map((color, index) => (
+                  <div
+                    key={color.id || index}
+                    title={color.name}
+                    className="colour-box"
+                    style={{ backgroundColor: color.code }}
+                  ></div>
+                ))}
               </div>
             </div>
             <div className="quntity-box">
-              <p>
-                Quantity: <button>-</button>
-                <span>2</span>
-                <button>+</button>
-              </p>
+              <h3>Quantity:</h3> <button className="q-btn">-</button>
+              <span>2</span>
+              <button className="q-btn">+</button>
             </div>
             <div className="contant">
               <button className="buy-btn">Buy Now</button>

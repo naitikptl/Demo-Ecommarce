@@ -56,13 +56,7 @@
   border-radius: 10px;
   overflow: hidden;
 }
-.search-logo {
-  margin-left: auto;
-  background: transparent;
-  height: 20px;
-  width: 20px;
-  padding-right: 6px;
-}
+
 .input-box {
   border: none;
   outline: none;

@@ -15,31 +15,30 @@ export const products = [
     stock: 25,
     description:
       "Premium wireless headphones with deep bass, noise isolation, and 30-hour battery life.",
-    image:
+    image: [
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2mwkWoSZjbX6AyXF8jowupx4uz3KfdvsJONYNeLsX7w&s=10",
+      "https://m.media-amazon.com/images/I/61UDDklDWSL._SX679_.jpg",
+      "https://m.media-amazon.com/images/I/71uuK212OlL._SL1500_.jpg",
+      "https://m.media-amazon.com/images/I/81BChvoSBUL._SX679_.jpg",
+      "https://m.media-amazon.com/images/I/91Ragv1G-aL._SL1500_.jpg",
+      "https://m.media-amazon.com/images/I/61wnFykRwxL._SX679_.jpg",
+    ],
     isFeatured: true,
     colors: [
       {
         name: "Red",
-
         code: "#FF0000",
       },
-
       {
         name: "Green",
-
         code: "#008000",
       },
-
       {
         name: "Blue",
-
         code: "#0000FF",
       },
-
       {
         name: "Black",
-
         code: "#000000",
       },
     ],
@@ -56,7 +55,7 @@ export const products = [
     stock: 18,
     description:
       "Smartwatch featuring heart rate tracking, fitness modes, notifications, and sleep monitoring.",
-    image: "https://placehold.co/400x400?text=Smart+Watch",
+    image: ["https://placehold.co/400x400?text=Smart+Watch"],
     isFeatured: true,
   },
   {
@@ -71,7 +70,10 @@ export const products = [
     stock: 40,
     description:
       "Comfortable cotton shirt with a modern fit, ideal for everyday wear and casual outings.",
-    image: "https://placehold.co/400x400?text=Cotton+Shirt",
+    image: [
+      "https://placehold.co/400x400?text=Cotton+Shirt",
+      "https://placehold.co/400x400?text=Cotton+Shirt",
+    ],
     isFeatured: false,
   },
   {
