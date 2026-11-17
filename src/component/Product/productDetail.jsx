@@ -9,6 +9,8 @@ function productPage() {
   const { products } = useProducts();
   const { id, name } = useParams();
 
+  const navigate = useNavigate();
+
   const [productDetail, setProductDetail] = useState(null);
   const [productColor, setProductColr] = useState("");
 
@@ -96,7 +98,16 @@ function productPage() {
               <button className="q-btn">+</button>
             </div>
             <div className="contant">
-              <button className="buy-btn">Buy Now</button>
+              <button
+                className="buy-btn"
+                onClick={() =>
+                  navigate(
+                    `/check-out/${productDetail.id}/${productDetail.name}`,
+                  )
+                }
+              >
+                Buy Now
+              </button>
               <button className="buy-btn">Add to Cart</button>
               <span>
                 <button className="wishlist-btn">
