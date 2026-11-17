@@ -7,6 +7,8 @@ import Header from "./component/Header/header";
 import Footer from "./component/Footer /footer";
 
 import CetegoryPage from "./component/CetegoryPage/cetegoryPage";
+
+import CheckOutPage from "./component/Checkout-page/check-out";
 function App() {
   return (
     <>
@@ -17,6 +19,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/product/:id/:name" element={<Product />} />
         <Route path="/cetegory" element={<CetegoryPage />} />
+        <Route path="/check-out/:id/:name" element={<CheckOutPage />} />
       </Routes>
 
       <Footer />

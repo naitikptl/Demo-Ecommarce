@@ -20,17 +20,20 @@
 }
 
 .detail-box {
-  display: flex;
-  height: 100.2px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  min-height: 100.2px;
+  max-height: auto;
   grid-column: 1 / 3;
   box-sizing: border-box;
 }
 .mini-box {
   display: flex;
   align-items: center;
-  width: 25%;
 }
-
+.txt-area {
+  margin: 0px 15px;
+}
 h4 {
   font-weight: 400;
 }
@@ -165,6 +168,7 @@ h4 {
   background-color: black;
   color: white;
   height: 35px;
+  width: auto;
   flex-shrink: 0;
   border-radius: 5px;
   cursor: pointer;

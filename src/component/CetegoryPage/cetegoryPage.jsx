@@ -47,6 +47,7 @@ function CetegoryPage() {
               <label className="filter-option" key={category.id}>
                 <input type="checkbox" />
                 <span>{category.name}</span>
+                <span className="quantity">(20)</span>
               </label>
             ))}
           </div>
