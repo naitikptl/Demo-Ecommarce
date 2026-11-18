@@ -51,7 +51,7 @@ function Header() {
               <Heart className="heading-icons" size={30} strokeWidth={1.75} />
             </button>
 
-            <button className="h-btn">
+            <button className="h-btn" onClick={() => navigate("/cart")}>
               <ShoppingCart size={30} strokeWidth={1.75} />
             </button>
             <button className="h-btn">
