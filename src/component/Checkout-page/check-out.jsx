@@ -6,6 +6,8 @@ import { useProducts } from "../contextAPI/contextAPI";
 // css style
 import "./checkout.css";
 
+import { CirclePlus, CircleMinus } from "lucide-react";
+
 function CheckOutPage() {
   const [name, setName] = useState("");
   const [number, setNumber] = useState("");
@@ -134,9 +136,13 @@ function CheckOutPage() {
                 <h3>{order.name}</h3>
               </span>
               <div className="qnt-box">
-                <button className="qnt-btn">-</button>
+                <button className="qnt-btn">
+                  <CircleMinus size={16} strokeWidth={1.75} />
+                </button>
                 <span>1</span>
-                <button className="qnt-btn">+</button>
+                <button className="qnt-btn">
+                  <CirclePlus size={16} strokeWidth={1.75} />
+                </button>
               </div>
               <span>
                 <h3>₹{order.originalPrice}/-</h3>
