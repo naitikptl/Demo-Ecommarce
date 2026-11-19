@@ -5,7 +5,14 @@ import "../Header/header.css";
 import search from "/search-logo.svg";
 // add lucide icon
 
-import { ShoppingCart, BellDot, UserRound, Heart, Search } from "lucide-react";
+import {
+  ShoppingCart,
+  BellDot,
+  UserRound,
+  Heart,
+  Search,
+  X,
+} from "lucide-react";
 import CetegoryPage from "../CetegoryPage/cetegoryPage";
 
 function Header() {
@@ -14,6 +21,8 @@ function Header() {
   const ShowCetegory = ["/", "/home", "/cetegory"].includes(location.pathname);
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -28,6 +37,8 @@ function Header() {
     localStorage.removeItem("token");
     setIsLoggedIn(false);
   };
+
+  console.log(isProfileOpen);
 
   return (
     <>
@@ -58,16 +69,61 @@ function Header() {
               <BellDot size={30} strokeWidth={1.75} />
             </button>
 
-            {isLoggedIn ? (
-              <button className="h-btn" onClick={LogOut}>
-                <UserRound size={30} strokeWidth={1.75} />
-                Hey,Patel
-              </button>
-            ) : (
-              <button className="h-btn" onClick={() => navigate("/login")}>
-                <UserRound size={30} strokeWidth={1.75} />
-                Login
-              </button>
+            <button
+              className="h-btn f-btn"
+              onClick={() => setIsProfileOpen(!isProfileOpen)}
+            >
+              <UserRound size={30} strokeWidth={1.75} />
+              Hey,Patel
+            </button>
+            {isProfileOpen && (
+              <>
+                <div
+                  className={`profile-overlay ${isProfileOpen ? "active" : ""}`}
+                  onClick={() => setIsProfileOpen(false)}
+                ></div>
+
+                <div
+                  className={`profile-dropdown ${isProfileOpen ? "active" : ""}`}
+                >
+                  <div className="profile-header">
+                    <h2>My Account</h2>
+
+                    <button onClick={() => setIsProfileOpen(false)}>
+                      <X />
+                    </button>
+                  </div>
+
+                  <div className="profile-detail">
+                    {isLoggedIn ? (
+                      <div className="profile-row">
+                        <span className="profile-line">My Profile</span>
+                        <span className="profile-line">My Orders</span>
+                        <span className="profile-line">Wishlist</span>
+                        <span className="profile-line">Settings</span>
+                        <span className="profile-line">
+                          {" "}
+                          <button onClick={LogOut}>Log Out</button>
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="profile-row">
+                        <h3>Welcome!</h3>
+                        <p>Login to access your account.</p>
+
+                        <button
+                          onClick={() => {
+                            navigate("/login");
+                            setIsProfileOpen(false);
+                          }}
+                        >
+                          Sign In
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </>
             )}
           </div>
         </nav>

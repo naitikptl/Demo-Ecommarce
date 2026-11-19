@@ -1,6 +1,6 @@
 .navbar {
   display: flex;
-
+  height: 65px;
   padding: 10px 2%;
   position: relative;
   align-items: center;
@@ -39,6 +39,10 @@
 .h-btn:hover {
   transform: scale(0.9);
   color: gray;
+}
+
+.f-btn {
+  position: relative;
 }
 .logo {
   text-size-adjust: bold;
@@ -79,9 +83,10 @@
   background-color: #d9e8f5;
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 100;
   min-height: 45px;
   gap: 10px;
+  position: sticky;
 }
 .cetegory-list button {
   cursor: pointer;
@@ -92,4 +97,114 @@
 }
 .cetegory-list button:hover {
   transform: scale(1.1);
+}
+/* this is profile dropdown */
+
+.profile-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 999;
+  animation: overlayShow 0.3s ease;
+}
+
+.profile-dropdown {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 450px;
+  height: 100vh;
+  box-sizing: border-box;
+
+  background: white;
+  z-index: 1000;
+  transform: translateX(100%);
+  animation: drawerOpen 0.5s ease forwards;
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.12);
+}
+
+.profile-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  border-bottom: solid 2px #e5dcdc;
+  padding: 20px;
+}
+.profile-header button {
+  display: flex;
+  align-items: center;
+  border-radius: 50%;
+  border: solid 1px black;
+  height: 35px;
+  width: 35px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.profile-header button:hover {
+  background-color: #d1c9c9;
+}
+
+.profile-row {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+.profile-line {
+  display: flex;
+  height: 50px;
+  align-items: flex-end;
+  border-bottom: solid 2px #f5f5f5;
+  width: 100%;
+  font-size: 22px;
+  font-weight: 100;
+  padding: 0 20px;
+}
+
+.profile-line button {
+  border: none;
+  background: none;
+  font-size: 22px;
+  padding: 0;
+}
+.profile-line:hover {
+  text-decoration: underline;
+  text-decoration-color: black;
+  text-decoration-thickness: 1.5px;
+  font-style: italic;
+  color: #808080;
+}
+
+.profile-line button:hover {
+  text-decoration: underline;
+  font-style: italic;
+  text-decoration-color: black;
+  text-decoration-thickness: 1.5px;
+  color: #808080;
+}
+
+@keyframes drawerOpen {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes overlayShow {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
