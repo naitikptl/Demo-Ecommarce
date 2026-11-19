@@ -1,18 +1,103 @@
 .auth-container {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  height: auto;
+  margin: 20px;
+  gap: 20px;
 }
 
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: contain;
+  height: 80px;
+  width: 220px;
+  margin: 20px;
+}
+
+.logo img {
+  height: auto;
+  width: 220px;
+  object-fit: contain;
+}
 .login-form {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  height: 400px;
-  width: auto;
+  height: auto;
+  width: 350px;
+}
+.google-login {
+  display: flex;
+  justify-content: center;
+  height: 50px;
+  width: 100%;
+  border: solid 1px #dedede;
+  border-radius: 5px;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  color: #777;
+  font-size: 14px;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #ccc;
+}
+.google-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  font-size: 16px;
+  border: none;
+  background: none;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+.google-btn:hover {
+  transform: translateY(-5%) scale(1.02);
+}
+.google-img {
+  height: 20px;
+  width: 20px;
+  object-fit: contain;
+  margin-right: 10px;
+}
+.input {
+  align-items: center;
+  height: 50px;
+  width: 100%;
+  border: none;
+  border-radius: 5px;
 }
 
-.input {
-  width: 100%;
+.login-form button {
+  height: 50px;
+  border: solid #dedede 1px;
+  border-radius: 5px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+.login-form button:hover {
+  transform: translateY(-5%) scale(1.02);
+}
+
+.filed-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border: solid #dedede 1px;
+  border-radius: 5px;
+  padding-right: 12px;
 }
