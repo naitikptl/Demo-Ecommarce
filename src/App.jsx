@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Home from "./component/Home/Home";
 import Login from "./component/Auth/login";
 import Product from "./component/Product/productDetail";
@@ -12,9 +12,12 @@ import CheckOutPage from "./component/Checkout-page/check-out";
 
 import Cart from "./component/Cart/cart";
 function App() {
+  const location = useLocation();
+  const authPages = ["/login", "/register"];
+  const isAuthPage = authPages.includes(location.pathname);
   return (
     <>
-      <Header />
+      {!isAuthPage && <Header />}
 
       <Routes>
         <Route path="/" element={<Home />} />
