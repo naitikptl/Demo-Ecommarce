@@ -10,7 +10,7 @@ function CetegoryPage() {
   const [maxPrice, setMaxPrice] = useState(5000);
 
   const { products, categories, brands } = useProducts();
-  const productsPerPage = 18;
+  const productsPerPage = 20;
   const [currentPage, setCurrentPage] = useState(1);
   const lastIndex = currentPage * productsPerPage;
   const firstIndex = lastIndex - productsPerPage;
