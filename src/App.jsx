@@ -11,6 +11,8 @@ import CetegoryPage from "./component/CetegoryPage/cetegoryPage";
 import CheckOutPage from "./component/Checkout-page/check-out";
 
 import Cart from "./component/Cart/cart";
+
+import Dashboard from "./component/Dashboard";
 function App() {
   const location = useLocation();
   const authPages = ["/login", "/register"];
@@ -26,6 +28,7 @@ function App() {
         <Route path="/cetegory" element={<CetegoryPage />} />
         <Route path="/check-out/:id/:name" element={<CheckOutPage />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/profile" element={<Dashboard />} />
       </Routes>
 
       <Footer />
