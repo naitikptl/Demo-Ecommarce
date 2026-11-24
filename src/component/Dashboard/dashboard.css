@@ -1,0 +1,94 @@
+.dashboard-menu {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.side-menu {
+  display: flex;
+  height: 100vh;
+  width: 300px;
+  border-right: solid 1px;
+  gap: 10px;
+}
+
+.contant-menu {
+  display: flex;
+  flex: 1;
+  height: auto;
+}
+.side-menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  padding: 10px;
+}
+.dashboard-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 0px 30px;
+  height: 40px;
+}
+.dashboard-icon {
+  margin-right: 10px;
+}
+.dashboard-row:hover {
+  background-color: #f5f0e6d8;
+  border-radius: 5px;
+}
+
+/* profile css */
+
+.account-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin: 10px;
+  padding: 20px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 40%;
+}
+.title button {
+  border: solid 1px;
+  background-color: black;
+  color: white;
+  border-radius: 5px;
+  height: 30px;
+  width: auto;
+  cursor: pointer;
+}
+.profile-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.detail-raw {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  width: 30%;
+}
+.detail-raw input {
+  height: 40px;
+  font-size: 16px;
+  border: solid 1px #beb7b7;
+  padding: 0 10px;
+  border-radius: 5px;
+}
+
+/* wish list page css */
+
+

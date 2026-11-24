@@ -97,7 +97,15 @@ function Header() {
                   <div className="profile-detail">
                     {isLoggedIn ? (
                       <div className="profile-row">
-                        <span className="profile-line">My Profile</span>
+                        <span
+                          className="profile-line"
+                          onClick={() => {
+                            navigate("/profile");
+                            setIsProfileOpen(false);
+                          }}
+                        >
+                          My Profile
+                        </span>
                         <span className="profile-line">My Orders</span>
                         <span className="profile-line">Wishlist</span>
                         <span className="profile-line">Settings</span>

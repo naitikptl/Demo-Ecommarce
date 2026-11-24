@@ -23,7 +23,7 @@ function login() {
       console.log("request send ");
       if (email == correctEmail && password == correctPassword) {
         console.log("login successfull");
-        localStorage.setItem("token", response.data.accessToken);
+        localStorage.setItem("token", response.data.json.email);
 
         navigate("/");
       }
