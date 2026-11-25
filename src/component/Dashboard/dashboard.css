@@ -91,4 +91,65 @@
 
 /* wish list page css */
 
+.product-container {
+  display: flex;
+  height: auto;
+  width: 100%;
+}
 
+.dashboard-card {
+  display: flex;
+  flex-direction: column;
+  height: 200px;
+  border: solid 1px;
+  width: 200px;
+}
+
+/*  order history page csss code */
+
+.mini-header {
+  height: 40px;
+}
+
+.OH-btn {
+  height: 100%;
+  width: 15%;
+  font-size: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.OH-btn:hover {
+  transform: scale(1.02);
+  color: #0f85fa;
+}
+
+.order-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px 140px 140px 100px;
+  height: 50px;
+  align-items: center;
+  margin: 10px;
+  padding: 0px 10px;
+  border: solid 1px #e3ded4;
+  border-radius: 5px;
+}
+
+.list {
+  height: auto;
+  border: none;
+  border-bottom: solid 1px;
+  border-radius: 0px;
+}
+.list img {
+  height: 60px;
+  width: 60px;
+}
+
+.order-row {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}

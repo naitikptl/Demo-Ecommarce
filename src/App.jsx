@@ -1,6 +1,7 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import Home from "./component/Home/Home";
 import Login from "./component/Auth/login";
+import Register from "./component/Auth/register";
 import Product from "./component/Product/productDetail";
 
 import Header from "./component/Header/header";
@@ -24,6 +25,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         <Route path="/product/:id/:name" element={<Product />} />
         <Route path="/cetegory" element={<CetegoryPage />} />
         <Route path="/check-out/:id/:name" element={<CheckOutPage />} />

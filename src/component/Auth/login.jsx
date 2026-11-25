@@ -15,7 +15,7 @@ function login() {
 
   const userLogin = async () => {
     try {
-      const response = await axios.post("https://httpbin.org/post", {
+      const response = await axios.post("http://localhost:8008/api/register", {
         email: email,
         password: password,
       });
