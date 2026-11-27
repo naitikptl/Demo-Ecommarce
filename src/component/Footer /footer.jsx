@@ -5,6 +5,15 @@ import { FaFacebookF, FaInstagram, FaTelegram } from "react-icons/fa";
 
 function Footer() {
   const navigate = useNavigate();
+  const handleNavigation = (path) => {
+    navigate(path);
+
+    window.scrollTo({
+      top: 0,
+
+      behavior: "smooth",
+    });
+  };
   return (
     <footer className="footer">
       <div className="main-contain">
@@ -42,9 +51,13 @@ function Footer() {
           </div>
           <div className="contain">
             <h3>Account</h3>
-            <button onClick={() => navigate("/register")}>Register</button>
-            <button onClick={() => navigate("/login")}>Login</button>
-            <button onClick={() => navigate("/profile")}>Profile</button>
+            <button onClick={() => handleNavigation("/register")}>
+              Register
+            </button>
+            <button onClick={() => handleNavigation("/login")}>Login</button>
+            <button onClick={() => handleNavigation("/profile")}>
+              Profile
+            </button>
           </div>
         </div>
         <div className="media-box">
