@@ -37,6 +37,7 @@ function Profile() {
     setUser({ ...user, [e.target.name]: e.target.value });
     console.log(user);
   };
+  console.log(user);
 
   const userDateChangeReq = async () => {
     try {
@@ -103,6 +104,7 @@ function Profile() {
             value={user.phone}
             readOnly={!isEdite}
             onChange={handleChanges}
+            placeholder="add number "
           />
         </div>
       </div>
