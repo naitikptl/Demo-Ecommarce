@@ -1,8 +1,10 @@
 import { FaLinkedinIn } from "react-icons/fa6";
+import { useNavigate } from "react-router-dom";
 import "./footer.css";
 import { FaFacebookF, FaInstagram, FaTelegram } from "react-icons/fa";
 
 function Footer() {
+  const navigate = useNavigate();
   return (
     <footer className="footer">
       <div className="main-contain">
@@ -40,9 +42,9 @@ function Footer() {
           </div>
           <div className="contain">
             <h3>Account</h3>
-            <button>Register</button>
-            <button>Login</button>
-            <button>Profile</button>
+            <button onClick={() => navigate("/register")}>Register</button>
+            <button onClick={() => navigate("/login")}>Login</button>
+            <button onClick={() => navigate("/profile")}>Profile</button>
           </div>
         </div>
         <div className="media-box">
