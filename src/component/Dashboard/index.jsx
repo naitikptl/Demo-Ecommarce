@@ -6,7 +6,7 @@ import { User, Heart, PackageSearch, MapPinHouse, LogOut } from "lucide-react";
 import Profile from "./Profile/profile";
 import OrderHistory from "./OrderHistory/orderHistory";
 import WishList from "./WishList/wishlist";
-import { useActionData } from "react-router-dom";
+import Address from "./Address";
 
 function Dashboard() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -50,7 +50,10 @@ function Dashboard() {
               <PackageSearch className="dashboard-icon" />
               Orders
             </li>
-            <li className="dashboard-row">
+            <li
+              className="dashboard-row"
+              onClick={() => HandelTabChange("Address")}
+            >
               <MapPinHouse className="dashboard-icon" />
               Address
             </li>
@@ -65,6 +68,7 @@ function Dashboard() {
             {tab === "Profile" && <Profile />}
             {tab === "WishList" && <WishList />}
             {tab === "OrderHistory" && <OrderHistory />}
+            {tab === "Address" && <Address />}
           </div>
         ) : (
           <div className="contant-menu">login fisrt</div>
