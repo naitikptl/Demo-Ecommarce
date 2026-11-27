@@ -1,34 +1,78 @@
 import "../dashboard.css";
 import { useState, useEffect } from "react";
+import axios from "axios";
 
 function Profile() {
   const [isEdite, setIsEdite] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [user, setUser] = useState({
-    name: "naitik patel",
-    email: "naitikptl@gamil.com",
-    number: "9909238336",
-  });
+  const [user, setUser] = useState({});
+  const token = localStorage.getItem("token");
+  const baseURL = import.meta.env.VITE_BACKEND_API_URL;
+  console.log(baseURL);
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const fetchUser = async () => {
+      try {
+        const response = await axios.get(
+          `${baseURL}/profile`,
+
+          {
+            headers: {
+              Authorization: token,
+            },
+          },
+        );
+        setUser(response.data);
+      } catch (error) {
+        console.error(
+          "user profile fetch error",
+          error.response?.data ?? error.message,
+        );
+      }
+    };
     if (token) {
-      setIsLoggedIn(true);
-    } else {
-      console.log("token not found ");
+      fetchUser();
     }
-  }, []);
+  }, [token]);
 
   const handleChanges = (e) => {
     setUser({ ...user, [e.target.name]: e.target.value });
+    console.log(user);
   };
+
+  const userDateChangeReq = async () => {
+    try {
+      const response = await axios.post(
+        `${baseURL}/profile/update`,
+        { name: user.name, email: user.email, phone: user.phone },
+        {
+          headers: {
+            Authorization: token,
+          },
+        },
+      );
+      console.log(response.data);
+      console.log("request sent on save chnage button ");
+    } catch (error) {
+      console.error(
+        "reqest send but data not chnage ",
+        error.response?.data ?? error.message,
+      );
+    }
+  };
+  console.log("Frontend user data:", user);
+
+  console.log("Phone:", user.phone);
 
   return (
     <div className="account-container">
       <div className="title">
         <h1>My Proflie</h1>
-        <button onClick={() => setIsEdite(!isEdite)}>
-          {isEdite ? "save change" : "Edite"}
-        </button>
+        <div onClick={() => setIsEdite(!isEdite)}>
+          {isEdite ? (
+            <button onClick={userDateChangeReq}>save change</button>
+          ) : (
+            <button>Edite</button>
+          )}
+        </div>
       </div>
       <div className="profile-detail">
         <div className="detail-raw">
@@ -55,8 +99,8 @@ function Profile() {
           <label>Phone</label>
           <input
             type="tel"
-            name="number"
-            value={user.number}
+            name="phone"
+            value={user.phone}
             readOnly={!isEdite}
             onChange={handleChanges}
           />

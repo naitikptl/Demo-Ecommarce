@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./dashboard.css";
 import { User, Heart, PackageSearch, MapPinHouse, LogOut } from "lucide-react";
 
@@ -6,10 +6,20 @@ import { User, Heart, PackageSearch, MapPinHouse, LogOut } from "lucide-react";
 import Profile from "./Profile/profile";
 import OrderHistory from "./OrderHistory/orderHistory";
 import WishList from "./WishList/wishlist";
+import { useActionData } from "react-router-dom";
 
 function Dashboard() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [tab, setTab] = useState("Profile");
+  useEffect(() => {
+    const user = localStorage.getItem("token");
 
+    if (user) {
+      setIsLoggedIn(true);
+    } else {
+      console.log("log in first");
+    }
+  }, []);
   const HandelTabChange = (window) => {
     return setTab(window);
   };
@@ -50,11 +60,15 @@ function Dashboard() {
             </li>
           </ul>
         </div>
-        <div className="contant-menu">
-          {tab === "Profile" && <Profile />}
-          {tab === "WishList" && <WishList />}
-          {tab === "OrderHistory" && <OrderHistory />}
-        </div>
+        {isLoggedIn ? (
+          <div className="contant-menu">
+            {tab === "Profile" && <Profile />}
+            {tab === "WishList" && <WishList />}
+            {tab === "OrderHistory" && <OrderHistory />}
+          </div>
+        ) : (
+          <div className="contant-menu">login fisrt</div>
+        )}
       </div>
     </div>
   );

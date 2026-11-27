@@ -10,25 +10,24 @@ function login() {
 
   const [email, setEmail] = useState();
   const [password, setPassword] = useState();
-  const correctEmail = "naitik@gmail.com";
-  const correctPassword = 12345;
 
   const userLogin = async () => {
     try {
-      const response = await axios.post("http://localhost:8008/api/register", {
+      const response = await axios.post("http://localhost:8008/api/login", {
         email: email,
         password: password,
       });
 
       console.log("request send ");
-      if (email == correctEmail && password == correctPassword) {
-        console.log("login successfull");
-        localStorage.setItem("token", response.data.json.email);
 
-        navigate("/");
-      }
+      localStorage.setItem("token", response.data.token);
+
+      navigate("/");
     } catch (error) {
-      console.log("failed to login ");
+      console.error(
+        "Registration failed:",
+        error.response?.data ?? error.message,
+      );
     }
   };
 
@@ -85,7 +84,7 @@ function login() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 ></input>
-                <Eye />
+                <Eye className="eye-btn" />
               </div>
 
               <span>Forget Password</span>

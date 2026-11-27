@@ -81,8 +81,11 @@
   border: none;
   border-radius: 5px;
   font-size: 18px;
+  padding: 0px 10px;
 }
-
+.input:focus {
+  outline: none;
+}
 .login-form button {
   height: 50px;
   border: solid #dedede 1px;
@@ -101,4 +104,17 @@
   border: solid #dedede 1px;
   border-radius: 5px;
   padding-right: 12px;
+}
+.filed-box:focus-within {
+  outline: none;
+  border: solid #cfc8c8 1px;
+}
+
+.eye-btn {
+  cursor: pointer;
+}
+
+.eye-btn:hover {
+  transform: scale(1.02);
+  color: rgb(14, 116, 241);
 }

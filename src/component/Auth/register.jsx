@@ -21,6 +21,8 @@ function Register() {
       });
 
       console.log("regoster user successful", response.data);
+      localStorage.setItem("token", JSON.stringify(response.data.token));
+      navigate("/");
     } catch (error) {
       console.error(
         "Registration failed:",
@@ -93,7 +95,7 @@ function Register() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               ></input>
-              <Eye />
+              <Eye className="eye-btn" />
             </div>
           </div>
           <button className="btn" onClick={registerUser}>
