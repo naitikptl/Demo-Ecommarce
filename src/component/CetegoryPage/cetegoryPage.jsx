@@ -1,19 +1,44 @@
 import { useNavigate } from "react-router-dom";
 import "./cetegory.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { useProducts } from "../contextAPI/contextAPI";
+import axios from "axios";
 
 function CetegoryPage() {
   const navigate = useNavigate();
+  const baseURL = import.meta.env.VITE_BACKEND_API_URL;
+
+  const token = localStorage.getItem("token");
+
   const [minPrice, setMinPrice] = useState("0");
   const [maxPrice, setMaxPrice] = useState(5000);
-
-  const { products, categories, brands } = useProducts();
+  const [categories, setCategories] = useState([]);
+  const { products, brands } = useProducts();
   const productsPerPage = 20;
   const [currentPage, setCurrentPage] = useState(1);
   const lastIndex = currentPage * productsPerPage;
   const firstIndex = lastIndex - productsPerPage;
+  useEffect(() => {
+    const fetchCategoryDate = async () => {
+      try {
+        const response = await axios.get(`${baseURL}/category`, {
+          headers: {
+            Authorization: token,
+          },
+        });
+
+        console.log(response.data);
+
+        setCategories(response.data.data);
+      } catch (error) {
+        console.error("backend error", error.response?.data ?? error);
+      }
+    };
+    if (token) {
+      fetchCategoryDate();
+    }
+  }, []);
 
   const currentProducts = products.slice(firstIndex, lastIndex);
   const pagination = () => {
@@ -44,10 +69,9 @@ function CetegoryPage() {
           <div className="list">
             <h2>Cetegory</h2>
             {categories.map((category) => (
-              <label className="filter-option" key={category.id}>
+              <label className="filter-option" key={category.category_id}>
                 <input type="checkbox" />
-                <span>{category.name}</span>
-                <span className="quantity">(20)</span>
+                <span>{category.category_name}</span>
               </label>
             ))}
           </div>

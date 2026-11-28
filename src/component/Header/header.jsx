@@ -24,6 +24,14 @@ function Header() {
 
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
+  const handleNavigate = (path) => {
+    navigate(path);
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (token) {
@@ -45,7 +53,7 @@ function Header() {
       <header>
         <nav className="navbar">
           <div className="logo-icon">
-            <button className="logo-btn" onClick={() => navigate("/")}>
+            <button className="logo-btn" onClick={() => handleNavigate("/")}>
               <img
                 src="/web-logo.svg"
                 alt="website-logo"
@@ -62,7 +70,7 @@ function Header() {
               <Heart className="heading-icons" size={30} strokeWidth={1.75} />
             </button>
 
-            <button className="h-btn" onClick={() => navigate("/cart")}>
+            <button className="h-btn" onClick={() => handleNavigate("/cart")}>
               <ShoppingCart size={30} strokeWidth={1.75} />
             </button>
             <button className="h-btn">
@@ -100,7 +108,7 @@ function Header() {
                         <span
                           className="profile-line"
                           onClick={() => {
-                            navigate("/profile");
+                            handleNavigate("/profile");
                             setIsProfileOpen(false);
                           }}
                         >
@@ -121,7 +129,7 @@ function Header() {
 
                         <button
                           onClick={() => {
-                            navigate("/login");
+                            handleNavigate("/login");
                             setIsProfileOpen(false);
                           }}
                         >
