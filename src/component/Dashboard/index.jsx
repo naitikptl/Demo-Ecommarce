@@ -12,7 +12,7 @@ function Dashboard() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [tab, setTab] = useState("Profile");
   useEffect(() => {
-    const user = localStorage.getItem("token");
+    const user = localStorage.getItem("user");
 
     if (user) {
       setIsLoggedIn(true);

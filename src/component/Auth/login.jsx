@@ -13,16 +13,23 @@ function login() {
 
   const userLogin = async () => {
     try {
-      const response = await axios.post("http://localhost:8008/api/login", {
-        email: email,
-        password: password,
-      });
+      const response = await axios.post(
+        "http://localhost:8008/api/login",
+        {
+          email: email,
+          password: password,
+        },
+        {
+          withCredentials: true,
+        },
+      );
 
       console.log("request send ");
 
-      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("user", response.data.user);
 
       navigate("/");
+      console.log(response.data);
     } catch (error) {
       console.error(
         "Registration failed:",
