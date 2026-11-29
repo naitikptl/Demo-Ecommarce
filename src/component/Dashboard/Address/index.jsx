@@ -6,15 +6,13 @@ function Address() {
   const [isEdite, setIsEdite] = useState(false);
   const [address, setAddress] = useState([]);
   const baseURL = import.meta.env.VITE_BACKEND_API_URL;
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem("user");
 
   useEffect(() => {
     const fetchAddress = async () => {
       try {
         const response = await axios.get(`${baseURL}/address`, {
-          headers: {
-            Authorization: token,
-          },
+          withCredentials: true,
         });
         setAddress(response.data.address[0]);
         console.log(response.data.address);

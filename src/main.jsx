@@ -5,13 +5,16 @@ import "./index.css";
 import App from "./App.jsx";
 
 import { ProductProvider } from "./component/contextAPI/contextAPI.jsx";
+import { CategoryProvider } from "./component/ContextAPI/categoryContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <ProductProvider>
-        <App />
-      </ProductProvider>
+      <CategoryProvider>
+        <ProductProvider>
+          <App />
+        </ProductProvider>
+      </CategoryProvider>
     </BrowserRouter>
   </StrictMode>,
 );

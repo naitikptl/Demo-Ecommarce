@@ -3,13 +3,16 @@ import "./cetegory.css";
 import { useState, useEffect } from "react";
 
 import { useProducts } from "../contextAPI/contextAPI";
+import { useCategories } from "../ContextAPI/categoryContext";
 import axios from "axios";
 
 function CetegoryPage() {
   const navigate = useNavigate();
   const baseURL = import.meta.env.VITE_BACKEND_API_URL;
 
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem("user");
+
+  const { getMainCategory, mainCategory } = useCategories();
 
   const [minPrice, setMinPrice] = useState("0");
   const [maxPrice, setMaxPrice] = useState(5000);
@@ -19,25 +22,36 @@ function CetegoryPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const lastIndex = currentPage * productsPerPage;
   const firstIndex = lastIndex - productsPerPage;
+
   useEffect(() => {
-    const fetchCategoryDate = async () => {
-      try {
-        const response = await axios.get(`${baseURL}/category`, {
-          headers: {
-            Authorization: token,
-          },
-        });
-
-        console.log(response.data);
-
-        setCategories(response.data.data);
-      } catch (error) {
-        console.error("backend error", error.response?.data ?? error);
-      }
-    };
-    if (token) {
-      fetchCategoryDate();
-    }
+    // const fetchCategoryDate = async () => {
+    //   try {
+    //     const response = await axios.get(`${baseURL}/category`, {
+    //       headers: {
+    //         Authorization: token,
+    //       },
+    //     });
+    //     console.log(response.data);
+    //     setCategories(response.data.data);
+    //   } catch (error) {
+    //     console.error("backend error", error.response?.data ?? error);
+    //   }
+    // };
+    // if (token) {
+    //   fetchCategoryDate();
+    // }
+    // const fetchCategory = async () => {
+    //   try {
+    //     const response = await getMainCategory();
+    //     setCategories(response);
+    //   } catch (error) {
+    //     console.error(error.response?.data ?? error);
+    //   }
+    // };
+    // if (token) {
+    //   fetchCategory();
+    // }
+    getMainCategory();
   }, []);
 
   const currentProducts = products.slice(firstIndex, lastIndex);
@@ -68,7 +82,7 @@ function CetegoryPage() {
           </div>
           <div className="list">
             <h2>Cetegory</h2>
-            {categories.map((category) => (
+            {mainCategory.map((category) => (
               <label className="filter-option" key={category.category_id}>
                 <input type="checkbox" />
                 <span>{category.category_name}</span>

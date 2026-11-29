@@ -5,7 +5,7 @@ import axios from "axios";
 function Profile() {
   const [isEdite, setIsEdite] = useState(false);
   const [user, setUser] = useState({});
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem("user");
   const baseURL = import.meta.env.VITE_BACKEND_API_URL;
   console.log(baseURL);
   useEffect(() => {
@@ -15,12 +15,11 @@ function Profile() {
           `${baseURL}/profile`,
 
           {
-            headers: {
-              Authorization: token,
-            },
+            withCredentials: true,
           },
         );
         setUser(response.data);
+        
       } catch (error) {
         console.error(
           "user profile fetch error",
