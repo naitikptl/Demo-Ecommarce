@@ -31,3 +31,15 @@ export async function registerUserAPI(name, email, password) {
   );
   return response.data;
 }
+export async function logoutAPI() {
+  const response = await axios.get(`${baseURL}/auth/logout`, {
+    withCredentials: true,
+  });
+}
+export async function isLoggedInAPI() {
+  const response = await axios.get(`${baseURL}/auth`, {
+    withCredentials: true,
+  });
+
+  return response.data;
+}

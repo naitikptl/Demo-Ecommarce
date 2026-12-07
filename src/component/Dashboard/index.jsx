@@ -7,23 +7,17 @@ import Profile from "./Profile/profile";
 import OrderHistory from "./OrderHistory/orderHistory";
 import WishList from "./WishList/wishlist";
 import Address from "./Address";
-
+import { AuthProvider, useAuth } from "../ContextAPI/userContext";
 function Dashboard() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const { user, isLoggedIn } = useAuth();
   const [tab, setTab] = useState("Profile");
   useEffect(() => {
-    const user = localStorage.getItem("user");
-
-    if (user) {
-      setIsLoggedIn(true);
-    } else {
-      console.log("log in first");
-    }
+    isLoggedIn();
   }, []);
   const HandelTabChange = (window) => {
     return setTab(window);
   };
-  console.log(tab);
+
   return (
     <div className="main-container">
       <div className="dashboard-menu">
@@ -63,7 +57,7 @@ function Dashboard() {
             </li>
           </ul>
         </div>
-        {isLoggedIn ? (
+        {user ? (
           <div className="contant-menu">
             {tab === "Profile" && <Profile />}
             {tab === "WishList" && <WishList />}

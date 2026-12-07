@@ -6,7 +6,6 @@ function Address() {
   const [isEdite, setIsEdite] = useState(false);
   const [address, setAddress] = useState([]);
   const baseURL = import.meta.env.VITE_BACKEND_API_URL;
-  const token = localStorage.getItem("user");
 
   useEffect(() => {
     const fetchAddress = async () => {
@@ -20,15 +19,12 @@ function Address() {
         console.error(error.response?.data ?? error, "backend error");
       }
     };
-    if (token) {
-      fetchAddress();
-    }
-  }, [token]);
+    fetchAddress();
+  }, []);
 
   const handleChanges = (e) => {
     setAddress({ ...address, [e.target.name]: e.target.value });
   };
-  console.log(address);
 
   const updateAddress = async () => {
     try {
