@@ -7,12 +7,12 @@ import App from "./App.jsx";
 import { ProductProvider } from "./component/ContextAPI/contextAPI.jsx";
 import { CategoryProvider } from "./component/ContextAPI/categoryContext.jsx";
 import { ProductsProvider } from "./component/ContextAPI/productContex.jsx";
-import { UserProvider } from "./component/ContextAPI/userContext.jsx";
+import { AuthProvider } from "./component/ContextAPI/userContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <UserProvider>
+      <AuthProvider>
         <CategoryProvider>
           <ProductsProvider>
             <ProductProvider>
@@ -20,7 +20,7 @@ createRoot(document.getElementById("root")).render(
             </ProductProvider>
           </ProductsProvider>
         </CategoryProvider>
-      </UserProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 );

@@ -4,11 +4,11 @@ import axios from "axios";
 import "./auth.css";
 
 import { Eye } from "lucide-react";
-import { useUserDeatail } from "../ContextAPI/userContext";
+import { useAuth } from "../ContextAPI/userContext";
 function login() {
   const navigate = useNavigate();
 
-  const { userLogin } = useUserDeatail();
+  const { userLogin } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,7 +18,7 @@ function login() {
     const response = await userLogin(email, password);
 
     if (response) {
-      localStorage.setItem("user", response.userId);
+      // localStorage.setItem("user", response.userId);
       navigate("/");
     } else {
       console.log(response.message);

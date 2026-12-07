@@ -5,9 +5,9 @@ import axios from "axios";
 function Profile() {
   const [isEdite, setIsEdite] = useState(false);
   const [user, setUser] = useState({});
-  const token = localStorage.getItem("user");
+
   const baseURL = import.meta.env.VITE_BACKEND_API_URL;
-  console.log(baseURL);
+
   useEffect(() => {
     const fetchUser = async () => {
       try {
@@ -19,7 +19,6 @@ function Profile() {
           },
         );
         setUser(response.data);
-        
       } catch (error) {
         console.error(
           "user profile fetch error",
@@ -27,16 +26,12 @@ function Profile() {
         );
       }
     };
-    if (token) {
-      fetchUser();
-    }
-  }, [token]);
+    fetchUser();
+  }, []);
 
   const handleChanges = (e) => {
     setUser({ ...user, [e.target.name]: e.target.value });
-    console.log(user);
   };
-  console.log(user);
 
   const userDateChangeReq = async () => {
     try {

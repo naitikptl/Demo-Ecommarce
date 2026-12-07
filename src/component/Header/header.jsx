@@ -15,12 +15,16 @@ import {
 } from "lucide-react";
 import CetegoryPage from "../CetegoryPage/cetegoryPage";
 
+import { useAuth } from "../ContextAPI/userContext";
+
 function Header() {
   const navigate = useNavigate();
   const location = useLocation();
   const ShowCetegory = ["/", "/home", "/cetegory"].includes(location.pathname);
 
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const { user, isLoggedIn, logOutUser } = useAuth();
+
+  // const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
@@ -33,20 +37,16 @@ function Header() {
   };
 
   useEffect(() => {
-    const token = localStorage.getItem("user");
-    if (token) {
-      setIsLoggedIn(true);
-    } else {
-      console.log("please login");
-    }
+    isLoggedIn();
   }, []);
 
   const LogOut = () => {
-    localStorage.removeItem("user");
-    setIsLoggedIn(false);
+    // localStorage.removeItem("user");
+    // setIsLoggedIn(false);
+    logOutUser();
   };
 
-  console.log(isProfileOpen);
+  console.log(user, " user id");
 
   return (
     <>
@@ -103,7 +103,7 @@ function Header() {
                   </div>
 
                   <div className="profile-detail">
-                    {isLoggedIn ? (
+                    {user ? (
                       <div className="profile-row">
                         <span
                           className="profile-line"

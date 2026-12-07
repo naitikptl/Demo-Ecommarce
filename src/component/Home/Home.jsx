@@ -4,10 +4,17 @@ import { MoveRight } from "lucide-react";
 import "../Home/home.css";
 
 import { useProducts } from "../ContextAPI/contextAPI";
+import { useAuth } from "../ContextAPI/userContext";
 
 function Home() {
   const { products, categories } = useProducts();
+  const { isLoggedIn } = useAuth();
+
   const navigate = useNavigate();
+
+  useEffect(() => {
+    isLoggedIn();
+  }, []);
 
   return (
     <>
