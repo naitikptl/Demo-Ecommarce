@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { MoveRight } from "lucide-react";
 import "../Home/home.css";
 
-import { useProducts } from "../contextAPI/contextAPI";
+import { useProducts } from "../ContextAPI/contextAPI";
 
 function Home() {
   const { products, categories } = useProducts();

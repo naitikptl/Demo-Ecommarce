@@ -4,30 +4,25 @@ import { Eye } from "lucide-react";
 import axios from "axios";
 import "./auth.css";
 
+import { useUserDeatail } from "../ContextAPI/userContext";
+
 function Register() {
   const navigate = useNavigate();
+  const { registerUser } = useUserDeatail();
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const registerUser = async (e) => {
+  const registerUserHandle = async (e) => {
     e.preventDefault();
-
-    try {
-      const response = await axios.post("http://localhost:8008/api/register", {
-        name,
-        email,
-        password,
-      });
-
-      console.log("regoster user successful", response.data);
-      localStorage.setItem("token", JSON.stringify(response.data.token));
+    const response = await registerUser(name, email, password);
+    if (response) {
+      console.log("register user successful", response);
+      localStorage.setItem("user", response);
       navigate("/");
-    } catch (error) {
-      console.error(
-        "Registration failed:",
-        error.response?.data ?? error.message,
-      );
+    } else {
+      console.log(response.message);
     }
   };
 
@@ -98,7 +93,7 @@ function Register() {
               <Eye className="eye-btn" />
             </div>
           </div>
-          <button className="btn" onClick={registerUser}>
+          <button className="btn" onClick={registerUserHandle}>
             Sign in
           </button>
           <p>

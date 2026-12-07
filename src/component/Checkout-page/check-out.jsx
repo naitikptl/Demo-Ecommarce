@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
-import { useProducts } from "../contextAPI/contextAPI";
+import { useProducts } from "../ContextAPI/contextAPI";
 
 // css style
 import "./checkout.css";

@@ -4,17 +4,23 @@ import { BrowserRouter } from "react-router-dom";
 import "./index.css";
 import App from "./App.jsx";
 
-import { ProductProvider } from "./component/contextAPI/contextAPI.jsx";
+import { ProductProvider } from "./component/ContextAPI/contextAPI.jsx";
 import { CategoryProvider } from "./component/ContextAPI/categoryContext.jsx";
+import { ProductsProvider } from "./component/ContextAPI/productContex.jsx";
+import { UserProvider } from "./component/ContextAPI/userContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <CategoryProvider>
-        <ProductProvider>
-          <App />
-        </ProductProvider>
-      </CategoryProvider>
+      <UserProvider>
+        <CategoryProvider>
+          <ProductsProvider>
+            <ProductProvider>
+              <App />
+            </ProductProvider>
+          </ProductsProvider>
+        </CategoryProvider>
+      </UserProvider>
     </BrowserRouter>
   </StrictMode>,
 );

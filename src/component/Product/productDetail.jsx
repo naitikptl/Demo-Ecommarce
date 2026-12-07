@@ -1,23 +1,35 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import "./product.css";
-import { useProducts } from "../contextAPI/contextAPI";
 
 import { Star, Warehouse, TimerReset, Heart, ChevronRight } from "lucide-react";
 
+//backend product data provider
+
+import { useProducts } from "../ContextAPI/productContex";
+
 function productPage() {
-  const { products } = useProducts();
+  const { products, getProductById } = useProducts();
   const { id, name } = useParams();
 
   const navigate = useNavigate();
 
-  const [productDetail, setProductDetail] = useState(null);
+  const [productDetail, setProductDetail] = useState();
   const [productColor, setProductColr] = useState("");
 
   useEffect(() => {
-    const selectedProduct = products.find((item) => item.id === Number(id));
-    setProductDetail(selectedProduct);
+    // const selectedProduct = products.find((item) => item.id === Number(id));
+    const selectedProduct = async () => {
+      try {
+        const response = await getProductById(id);
+        setProductDetail(response);
+      } catch (error) {
+        console.error("backend error", error?.response?.data ?? error);
+      }
+    };
+    selectedProduct();
   }, [products, id]);
+  console.log(productDetail);
   if (!productDetail) {
     return <h2>Loading product...</h2>;
   }
@@ -39,11 +51,14 @@ function productPage() {
         <div className="ppd">
           <div className="leftCol">
             <div className="small-img">
-              {productDetail.image.slice(0, 4).map((img, index) => (
+              {/* {productDetail.image.slice(0, 4).map((img, index) => (
                 <div className="simg-card" key={index}>
                   <img src={img} alt={productDetail.name} />
                 </div>
-              ))}
+              ))} */}
+              <div className="simg-card">
+                <img src="" alt="product image" />
+              </div>
             </div>
             <div className="big-img">
               <img src={productDetail.image} />
@@ -51,7 +66,7 @@ function productPage() {
           </div>
           <div className="rightCol">
             <div className="product-name">
-              <h1>{productDetail.name}</h1>
+              <h1>{productDetail.product_name}</h1>
             </div>
             <div className="discp">
               <h2>{productDetail.description}</h2>
@@ -62,20 +77,20 @@ function productPage() {
             </div>
             <div className="product-price">
               <div className="discount-price">
-                <h2> ₹{productDetail.discountedPrice}/- </h2>
+                <h2> ₹{productDetail.discount_price}/- </h2>
               </div>
               <div className="original-price">
-                <h3>₹{productDetail.originalPrice}/-</h3>
+                <h3>₹{productDetail.orignal_price}/-</h3>
               </div>
               <div className="discount">
-                <h3>{productDetail.discountPercentage}% off</h3>
+                <h3>{productDetail.discount_percentage}% off</h3>
               </div>
 
               <h3>inclusive of all taxes</h3>
             </div>
             <div className="stock">
               <Warehouse color="green" />
-              <p>in stock ({productDetail.stock})</p>
+              <p>in stock ({productDetail.stock_quantity})</p>
             </div>
             <div className="colour-container">
               <div className="colour-tag">
