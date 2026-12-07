@@ -4,37 +4,24 @@ import axios from "axios";
 import "./auth.css";
 
 import { Eye } from "lucide-react";
-
+import { useUserDeatail } from "../ContextAPI/userContext";
 function login() {
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState();
-  const [password, setPassword] = useState();
+  const { userLogin } = useUserDeatail();
 
-  const userLogin = async () => {
-    try {
-      const response = await axios.post(
-        "http://localhost:8008/api/login",
-        {
-          email: email,
-          password: password,
-        },
-        {
-          withCredentials: true,
-        },
-      );
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-      console.log("request send ");
+  const userLoginhandle = async (e) => {
+    e.preventDefault();
+    const response = await userLogin(email, password);
 
-      localStorage.setItem("user", response.data.user);
-
+    if (response) {
+      localStorage.setItem("user", response.userId);
       navigate("/");
-      console.log(response.data);
-    } catch (error) {
-      console.error(
-        "Registration failed:",
-        error.response?.data ?? error.message,
-      );
+    } else {
+      console.log(response.message);
     }
   };
 
@@ -69,20 +56,21 @@ function login() {
 
           <div className="login-form">
             <div className="login-box">
-              <lable>Email or Username</lable>
+              <label>Email or Username</label>
               <div className="filed-box">
                 <input
                   className="input"
                   type="text"
                   placeholder="enter your email"
                   value={email}
+                  required
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
             </div>
 
             <div>
-              <lable>Password</lable>
+              <label>Password</label>
               <div className="filed-box">
                 <input
                   className="input"
@@ -96,7 +84,7 @@ function login() {
 
               <span>Forget Password</span>
             </div>
-            <button className="btn" onClick={userLogin}>
+            <button className="btn" onClick={userLoginhandle}>
               LOGIN
             </button>
             <p>
