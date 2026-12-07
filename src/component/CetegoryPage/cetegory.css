@@ -126,6 +126,7 @@
 .cards button {
   width: 100%;
   min-height: 30px;
+  height: 40px;
   border: none;
   color: white;
   background-color: black;
@@ -133,8 +134,9 @@
   cursor: pointer;
   transition: transform 0.3s ease;
 }
-.cards button {
-  height: 40px;
+
+.cards button:hover {
+  transform: scale(1.02);
 }
 
 .pagination {

@@ -2,9 +2,10 @@ import { useNavigate } from "react-router-dom";
 import "./cetegory.css";
 import { useState, useEffect } from "react";
 
-import { useProducts } from "../contextAPI/contextAPI";
+// import { useProducts } from "../contextAPI/contextAPI";
 import { useCategories } from "../ContextAPI/categoryContext";
-import axios from "axios";
+import { useProducts } from "../ContextAPI/productContex";
+import { categories } from "../ContextAPI/contextAPI";
 
 function CetegoryPage() {
   const navigate = useNavigate();
@@ -13,48 +14,44 @@ function CetegoryPage() {
   const token = localStorage.getItem("user");
 
   const { getMainCategory, mainCategory } = useCategories();
+  const { products, getProduct, getProductByCategory } = useProducts();
 
   const [minPrice, setMinPrice] = useState("0");
   const [maxPrice, setMaxPrice] = useState(5000);
-  const [categories, setCategories] = useState([]);
-  const { products, brands } = useProducts();
+  const [selectedCategories, setSelectedCategories] = useState([]);
+
   const productsPerPage = 20;
   const [currentPage, setCurrentPage] = useState(1);
   const lastIndex = currentPage * productsPerPage;
   const firstIndex = lastIndex - productsPerPage;
 
   useEffect(() => {
-    // const fetchCategoryDate = async () => {
-    //   try {
-    //     const response = await axios.get(`${baseURL}/category`, {
-    //       headers: {
-    //         Authorization: token,
-    //       },
-    //     });
-    //     console.log(response.data);
-    //     setCategories(response.data.data);
-    //   } catch (error) {
-    //     console.error("backend error", error.response?.data ?? error);
-    //   }
-    // };
-    // if (token) {
-    //   fetchCategoryDate();
-    // }
-    // const fetchCategory = async () => {
-    //   try {
-    //     const response = await getMainCategory();
-    //     setCategories(response);
-    //   } catch (error) {
-    //     console.error(error.response?.data ?? error);
-    //   }
-    // };
-    // if (token) {
-    //   fetchCategory();
-    // }
     getMainCategory();
   }, []);
 
-  const currentProducts = products.slice(firstIndex, lastIndex);
+  useEffect(() => {
+    getProduct();
+  }, []);
+  const featureProduct = products.filter((index) => index.is_featured === 1);
+
+  
+  const categoryFilterHandle = (categoryId) => {
+    setSelectedCategories((prev) => {
+      if (prev.includes(categoryId)) {
+        return prev.filter((id) => id !== categoryId);
+      }
+      return [...prev, categoryId];
+    });
+  };
+
+
+
+  const fetchFliterProduct = async (selectedCategories) => {
+    await getProductByCategory(selectedCategories);
+    console.log(selectedCategories);
+  };
+
+  const currentProducts = featureProduct.slice(firstIndex, lastIndex);
   const pagination = () => {
     let pages = [];
 
@@ -82,9 +79,18 @@ function CetegoryPage() {
           </div>
           <div className="list">
             <h2>Cetegory</h2>
+            <span>
+              <button onClick={() => fetchFliterProduct(selectedCategories)}>
+                Apply
+              </button>
+            </span>
             {mainCategory.map((category) => (
               <label className="filter-option" key={category.category_id}>
-                <input type="checkbox" />
+                <input
+                  type="checkbox"
+                  checked={selectedCategories.includes(category.category_id)}
+                  onChange={() => categoryFilterHandle(category.category_id)}
+                />
                 <span>{category.category_name}</span>
               </label>
             ))}
@@ -117,13 +123,13 @@ function CetegoryPage() {
           <div className="list">
             <h2>Brand</h2>
 
-            {brands.slice(0, 10).map((brand) => (
+            {/* {brands.slice(0, 10).map((brand) => (
               <label className="filter-option" key={brand.id}>
                 <input type="checkbox" />
                 <span>{brand.name}</span>
                 <span className="quantity">(20)</span>
               </label>
-            ))}
+            ))} */}
           </div>
           <div className="list">
             <h2>Availability</h2>
@@ -146,22 +152,26 @@ function CetegoryPage() {
             {currentProducts.map((product) => (
               <div
                 className="cards"
-                key={product.id}
+                // key={product_id}
                 onClick={() =>
-                  navigate(`/product/${product.id}/${product.name}`)
+                  navigate(
+                    `/product/${product.product_id}/${product.product_name}`,
+                  )
                 }
               >
-                <img src={product.image} alt="product img " />
-                <span>{product.name}</span>
+                <img alt="product img " />
+                <span>{product.product_name}</span>
                 <div className="price-tag">
                   <div className="discount-price">
-                    <h2>₹{product.originalPrice}</h2>
+                    <h2>₹{product.discount_price}</h2>
                   </div>
-                  <div className="original-price">
-                    <h3>₹{product.discountedPrice}</h3>
-                  </div>
-                  <div className="discount">
-                    <h3>%{product.discountPercentage} off</h3>
+                  <div>
+                    <div className="original-price">
+                      <h3>₹{product.orignal_price}</h3>
+                    </div>
+                    <div className="discount">
+                      <h3>%{product.discount_percentage} off</h3>
+                    </div>
                   </div>
                 </div>
                 <button>Add to cart</button>

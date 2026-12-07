@@ -6,14 +6,17 @@ import App from "./App.jsx";
 
 import { ProductProvider } from "./component/contextAPI/contextAPI.jsx";
 import { CategoryProvider } from "./component/ContextAPI/categoryContext.jsx";
+import { ProductsProvider } from "./component/ContextAPI/productContex.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
       <CategoryProvider>
-        <ProductProvider>
-          <App />
-        </ProductProvider>
+        <ProductsProvider>
+          <ProductProvider>
+            <App />
+          </ProductProvider>
+        </ProductsProvider>
       </CategoryProvider>
     </BrowserRouter>
   </StrictMode>,
