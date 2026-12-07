@@ -2,29 +2,16 @@ import "../dashboard.css";
 import { useState, useEffect } from "react";
 import axios from "axios";
 
+import { useProfile } from "../../ContextAPI/profileContext";
 function Profile() {
+  const { FetchUserProfile, UpdateUserProfile } = useProfile();
   const [isEdite, setIsEdite] = useState(false);
   const [user, setUser] = useState({});
 
-  const baseURL = import.meta.env.VITE_BACKEND_API_URL;
-
   useEffect(() => {
     const fetchUser = async () => {
-      try {
-        const response = await axios.get(
-          `${baseURL}/profile`,
-
-          {
-            withCredentials: true,
-          },
-        );
-        setUser(response.data);
-      } catch (error) {
-        console.error(
-          "user profile fetch error",
-          error.response?.data ?? error.message,
-        );
-      }
+      const response = await FetchUserProfile();
+      setUser(response);
     };
     fetchUser();
   }, []);
@@ -34,28 +21,8 @@ function Profile() {
   };
 
   const userDateChangeReq = async () => {
-    try {
-      const response = await axios.post(
-        `${baseURL}/profile/update`,
-        { name: user.name, email: user.email, phone: user.phone },
-        {
-          headers: {
-            Authorization: token,
-          },
-        },
-      );
-      console.log(response.data);
-      console.log("request sent on save chnage button ");
-    } catch (error) {
-      console.error(
-        "reqest send but data not chnage ",
-        error.response?.data ?? error.message,
-      );
-    }
+    const response = await UpdateUserProfile(user.name, user.email, user.phone);
   };
-  console.log("Frontend user data:", user);
-
-  console.log("Phone:", user.phone);
 
   return (
     <div className="account-container">

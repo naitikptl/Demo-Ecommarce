@@ -5,7 +5,7 @@ import {
   registerUserAPI,
   isLoggedInAPI,
   logoutAPI,
-} from "../Service/userService";
+} from "../Service/authService";
 
 const authContext = createContext();
 

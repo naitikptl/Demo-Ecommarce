@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import CetegoryPage from "../CetegoryPage/cetegoryPage";
 
-import { useAuth } from "../ContextAPI/userContext";
+import { useAuth } from "../ContextAPI/authContext";
 
 function Header() {
   const navigate = useNavigate();

@@ -4,7 +4,7 @@ import { Eye } from "lucide-react";
 import axios from "axios";
 import "./auth.css";
 
-import { useAuth } from "../ContextAPI/userContext";
+import { useAuth } from "../ContextAPI/authContext";
 
 function Register() {
   const navigate = useNavigate();
