@@ -4,7 +4,7 @@ import { MoveRight } from "lucide-react";
 import "../Home/home.css";
 
 import { useProducts } from "../ContextAPI/contextAPI";
-import { useAuth } from "../ContextAPI/userContext";
+import { useAuth } from "../ContextAPI/authContext";
 
 function Home() {
   const { products, categories } = useProducts();

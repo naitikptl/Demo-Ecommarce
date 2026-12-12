@@ -7,7 +7,7 @@ import Profile from "./Profile/profile";
 import OrderHistory from "./OrderHistory/orderHistory";
 import WishList from "./WishList/wishlist";
 import Address from "./Address";
-import { AuthProvider, useAuth } from "../ContextAPI/userContext";
+import { useAuth } from "../ContextAPI/authContext";
 function Dashboard() {
   const { user, isLoggedIn } = useAuth();
   const [tab, setTab] = useState("Profile");

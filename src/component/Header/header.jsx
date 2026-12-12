@@ -13,9 +13,8 @@ import {
   Search,
   X,
 } from "lucide-react";
-import CetegoryPage from "../CetegoryPage/cetegoryPage";
 
-import { useAuth } from "../ContextAPI/userContext";
+import { useAuth } from "../ContextAPI/authContext";
 
 function Header() {
   const navigate = useNavigate();
@@ -23,8 +22,6 @@ function Header() {
   const ShowCetegory = ["/", "/home", "/cetegory"].includes(location.pathname);
 
   const { user, isLoggedIn, logOutUser } = useAuth();
-
-  // const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
@@ -41,8 +38,6 @@ function Header() {
   }, []);
 
   const LogOut = () => {
-    // localStorage.removeItem("user");
-    // setIsLoggedIn(false);
     logOutUser();
   };
 

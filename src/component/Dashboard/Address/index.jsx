@@ -1,55 +1,42 @@
 import { useState, useEffect } from "react";
 import "../dashboard.css";
 import axios from "axios";
-
+import { useProfile } from "../../ContextAPI/profileContext";
 function Address() {
+  const { FetchUserAddress, UpDateUserAddress } = useProfile();
   const [isEdite, setIsEdite] = useState(false);
-  const [address, setAddress] = useState([]);
+  const [address, setAddress] = useState({});
+  const [isLoading, setIsLoading] = useState(true);
   const baseURL = import.meta.env.VITE_BACKEND_API_URL;
-
-  useEffect(() => {
-    const fetchAddress = async () => {
-      try {
-        const response = await axios.get(`${baseURL}/address`, {
-          withCredentials: true,
-        });
-        setAddress(response.data.address[0]);
-        console.log(response.data.address);
-      } catch (error) {
-        console.error(error.response?.data ?? error, "backend error");
-      }
-    };
-    fetchAddress();
-  }, []);
-
   const handleChanges = (e) => {
     setAddress({ ...address, [e.target.name]: e.target.value });
   };
 
-  const updateAddress = async () => {
-    try {
-      const response = await axios.post(
-        `${baseURL}/address/update`,
-        {
-          full_name: address.full_name,
-          phone: address.phone,
-          address_line1: address.address_line1,
-          address_line2: address.address_line2,
-          city: address.city,
-          state: address.state,
-          pincode: address.pincode,
-          country: address.country,
-        },
-        {
-          headers: {
-            Authorization: token,
-          },
-        },
-      );
-      console.log("request send to backend");
-    } catch (error) {
-      console.error(error.response?.data ?? error, "backend error");
-    }
+  useEffect(() => {
+    const fetchAddress = async () => {
+      const response = await FetchUserAddress();
+      console.log("response", response);
+      setAddress(response.address);
+
+      setIsLoading(false);
+    };
+
+    fetchAddress();
+  }, []);
+
+  console.log(address);
+
+  const updateAddressReq = async () => {
+    const response = await UpDateUserAddress(
+      address.full_name,
+      address.phone,
+      address.address_line1,
+      address.address_line2,
+      address.city,
+      address.state,
+      address.pincode,
+      address.country,
+    );
   };
 
   return (
@@ -58,7 +45,7 @@ function Address() {
         <h1>Address</h1>
         <div onClick={() => setIsEdite(!isEdite)}>
           {isEdite ? (
-            <button onClick={updateAddress}>save change</button>
+            <button onClick={updateAddressReq}>save change</button>
           ) : (
             <button>Edite</button>
           )}
@@ -70,7 +57,7 @@ function Address() {
           <input
             type="text"
             name="full_name"
-            value={address.full_name}
+            value={address ? address.full_name : ""}
             readOnly={!isEdite}
             placeholder="enter your name"
             onChange={handleChanges}
@@ -81,7 +68,7 @@ function Address() {
           <input
             type="tel"
             name="phone"
-            value={address.phone}
+            value={address ? address.phone : ""}
             readOnly={!isEdite}
             placeholder="enter your phone number"
             onChange={handleChanges}
@@ -92,7 +79,7 @@ function Address() {
           <input
             type="text"
             name="address_line1"
-            value={address.address_line1}
+            value={address ? address.address_line1 : ""}
             readOnly={!isEdite}
             placeholder="address"
             onChange={handleChanges}
@@ -105,7 +92,7 @@ function Address() {
           <input
             type="text"
             name="address_line2"
-            value={address.address_line2}
+            value={address ? address.address_line2 : ""}
             readOnly={!isEdite}
             placeholder="address"
             onChange={handleChanges}
@@ -116,7 +103,7 @@ function Address() {
           <input
             type="text"
             name="city"
-            value={address.city}
+            value={address ? address.city : ""}
             readOnly={!isEdite}
             onChange={handleChanges}
           />
@@ -126,7 +113,7 @@ function Address() {
           <input
             type="text"
             name="state"
-            value={address.state}
+            value={address ? address.state : ""}
             readOnly={!isEdite}
             onChange={handleChanges}
           />
@@ -136,7 +123,7 @@ function Address() {
           <input
             type="tel"
             name="pincode"
-            value={address.pincode}
+            value={address ? address.pincode : ""}
             readOnly={!isEdite}
             placeholder="ex. 313001"
             onChange={handleChanges}
@@ -147,7 +134,7 @@ function Address() {
           <input
             type="text"
             name="country"
-            value={address.country}
+            value={address ? address.country : ""}
             readOnly={!isEdite}
             onChange={handleChanges}
           />
