@@ -19,7 +19,6 @@ function Register() {
     const response = await registerUser(name, email, password);
     if (response) {
       console.log("register user successful", response);
-      // localStorage.setItem("user", response);
       navigate("/");
     } else {
       console.log(response.message);

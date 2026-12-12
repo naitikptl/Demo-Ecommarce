@@ -15,6 +15,7 @@ export const AuthProvider = ({ children }) => {
   const userLogin = async (email, password) => {
     try {
       const response = await userLoginAPI(email, password);
+
       setUser(response.userId);
       return response;
     } catch (error) {
@@ -25,6 +26,7 @@ export const AuthProvider = ({ children }) => {
   const registerUser = async (name, email, password) => {
     try {
       const response = await registerUserAPI(name, email, password);
+
       setUser(response.userId);
       return response.userId;
     } catch (error) {
@@ -36,6 +38,7 @@ export const AuthProvider = ({ children }) => {
   const isLoggedIn = async () => {
     try {
       const response = await isLoggedInAPI();
+
       setUser(response.userId);
       return response.data;
     } catch (error) {
@@ -47,6 +50,7 @@ export const AuthProvider = ({ children }) => {
   const logOutUser = async () => {
     try {
       await logoutAPI();
+
       setUser(null);
     } catch (error) {
       return error?.response?.data ?? error;

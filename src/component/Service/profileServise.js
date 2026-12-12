@@ -11,7 +11,36 @@ export async function fetchProfileAPI() {
 export async function updateUserProfileAPI(name, email, phone) {
   const response = await axios.post(
     `${baseURL}/profile/update`,
-    { name: name, email: email, phone: phone },
+    { name, email, phone },
+    {
+      withCredentials: true,
+    },
+  );
+  return response.data;
+}
+
+export async function upDateUserAddressAPI(
+  full_name,
+  phone,
+  address_line1,
+  address_line2,
+  city,
+  state,
+  pincode,
+  country,
+) {
+  const response = await axios.post(
+    `${baseURL}/address/update`,
+    {
+      full_name,
+      phone,
+      address_line1,
+      address_line2,
+      city,
+      state,
+      pincode,
+      country,
+    },
     {
       withCredentials: true,
     },
