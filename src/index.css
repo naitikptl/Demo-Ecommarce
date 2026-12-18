@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap");
-
+@import "tailwindcss";
 /* Global font settings */
 :root {
   --bg-primary: #f5f0e6; /* Cream */
@@ -18,7 +18,29 @@ body {
 }
 
 /* Headings */
+/* h1 {
+  font-size: 36px;
+}
 
+h2 {
+  font-size: 30px;
+}
+
+h3 {
+  font-size: 24px;
+}
+
+h4 {
+  font-size: 20px;
+}
+
+h5 {
+  font-size: 18px;
+}
+
+h6 {
+  font-size: 16px;
+} */
 h1,
 h2,
 h3,
@@ -38,7 +60,9 @@ textarea,
 select {
   font-family: "Inter", sans-serif;
 }
-
+button {
+  cursor: pointer;
+}
 body {
   margin: 0;
   height: 100%;
