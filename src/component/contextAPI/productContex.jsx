@@ -36,6 +36,7 @@ export const ProductsProvider = ({ children }) => {
     console.log(categoryIds);
     try {
       const response = await getProductByCategoryAPI(categoryIds);
+      console.log(response);
       return response.products;
     } catch (error) {
       console.error("backend error", error);

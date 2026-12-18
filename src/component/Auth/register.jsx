@@ -36,7 +36,7 @@ function Register() {
           />
         </div>
         <div>
-          <h2>LOG IN</h2>
+          <h2>Register</h2>
         </div>
         <div className="login-form">
           <button className="google-btn">
@@ -98,7 +98,6 @@ function Register() {
           <p>
             if you have account, you can
             <span>
-              {" "}
               <Link to="/login">Login</Link>
             </span>
           </p>

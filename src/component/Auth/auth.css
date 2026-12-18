@@ -103,7 +103,7 @@
   align-items: center;
   border: solid #dedede 1px;
   border-radius: 5px;
-  padding-right: 12px;
+  padding: 0 12px;
 }
 .filed-box:focus-within {
   outline: none;

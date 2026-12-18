@@ -53,7 +53,7 @@ function Home() {
             </div>
           </div>
         </div>
-        <div className="category-box">
+        {/* <div className="category-box">
           <div className="heading">
             <h1>Shope by cetegory</h1>
             <button className="btn">
@@ -68,7 +68,7 @@ function Home() {
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
 
         <div className="deal-section">
           <div className="deal-heading">

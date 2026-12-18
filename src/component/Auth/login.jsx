@@ -3,7 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import "./auth.css";
 
-import { Eye } from "lucide-react";
+import { Eye, Mail, Lock } from "lucide-react";
 import { useAuth } from "../ContextAPI/authContext";
 function login() {
   const navigate = useNavigate();
@@ -12,6 +12,7 @@ function login() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isShowPassword, setIsShowPassword] = useState(false);
 
   const userLoginhandle = async (e) => {
     e.preventDefault();
@@ -58,6 +59,7 @@ function login() {
             <div className="login-box">
               <label>Email or Username</label>
               <div className="filed-box">
+                <Mail size={18} />
                 <input
                   className="input"
                   type="text"
@@ -72,14 +74,19 @@ function login() {
             <div>
               <label>Password</label>
               <div className="filed-box">
+                <Lock size={18} />
                 <input
                   className="input"
-                  type="text"
+                  type={isShowPassword ? "text" : "password"}
                   placeholder="enter your password "
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 ></input>
-                <Eye className="eye-btn" />
+                <Eye
+                  className="eye-btn"
+                  size={18}
+                  onClick={() => setIsShowPassword(!isShowPassword)}
+                />
               </div>
 
               <span>Forget Password</span>
@@ -89,7 +96,9 @@ function login() {
             </button>
             <p>
               if you are new customer then First you need to{" "}
-              <Link to="/register">Register</Link>
+              <Link className="underline " to="/register">
+                Register
+              </Link>
             </p>
           </div>
         </div>

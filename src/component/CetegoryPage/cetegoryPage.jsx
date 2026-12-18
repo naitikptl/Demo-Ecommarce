@@ -20,6 +20,8 @@ function CetegoryPage() {
   const [maxPrice, setMaxPrice] = useState(5000);
   const [selectedCategories, setSelectedCategories] = useState([]);
 
+  // display product
+  const [displayProduct, setDisplayProduct] = useState([]);
   const productsPerPage = 20;
   const [currentPage, setCurrentPage] = useState(1);
   const lastIndex = currentPage * productsPerPage;
@@ -32,9 +34,13 @@ function CetegoryPage() {
   useEffect(() => {
     getProduct();
   }, []);
-  const featureProduct = products.filter((index) => index.is_featured === 1);
 
-  
+  useEffect(() => {
+    const featureProduct = products.filter((index) => index.is_featured === 1);
+
+    setDisplayProduct(featureProduct);
+  }, [products]);
+
   const categoryFilterHandle = (categoryId) => {
     setSelectedCategories((prev) => {
       if (prev.includes(categoryId)) {
@@ -44,18 +50,29 @@ function CetegoryPage() {
     });
   };
 
-
-
   const fetchFliterProduct = async (selectedCategories) => {
-    await getProductByCategory(selectedCategories);
-    console.log(selectedCategories);
+    const product = await getProductByCategory(selectedCategories);
+
+    setDisplayProduct(product);
+    console.log(product);
   };
 
-  const currentProducts = featureProduct.slice(firstIndex, lastIndex);
+  const clearFilterHandle = async () => {
+    setSelectedCategories([]);
+    const featureProduct = products.filter((index) => index.is_featured === 1);
+    setDisplayProduct(featureProduct);
+    setCurrentPage(1);
+  };
+
+  const currentProducts = displayProduct.slice(firstIndex, lastIndex);
   const pagination = () => {
     let pages = [];
 
-    for (let i = 1; i <= Math.ceil(products.length / productsPerPage); i++) {
+    for (
+      let i = 1;
+      i <= Math.ceil(displayProduct.length / productsPerPage);
+      i++
+    ) {
       pages.push(i);
     }
     return pages;
@@ -75,7 +92,7 @@ function CetegoryPage() {
         <div className="list-menu">
           <div className="Heading">
             <h2>Filters</h2>
-            <button>Clear All</button>
+            <button onClick={clearFilterHandle}>Clear All</button>
           </div>
           <div className="list">
             <h2>Cetegory</h2>
